@@ -9,8 +9,8 @@ A Flutter application concept for:
 ## Technology decisions
 - **Framework:** Flutter
 - **Language:** Dart
-- **State management:** Flutter SDK's built-in `ChangeNotifier` with `ListenableBuilder`.
-- **External Flutter packages:** None selected for Phase 1C.
+- State management: Provider package using ChangeNotifier.
+- External Flutter packages: Provider (^6.1.2).
 
 > This keeps the initial setup Flutter/Dart-only. The team can revisit the state-management decision together before implementation if the course requires a specific package.
 
