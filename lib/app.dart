@@ -1,41 +1,26 @@
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'screens/home_screen.dart';
 import 'state/converter_state.dart';
 
-class CurrencyUnitConverterApp extends StatefulWidget {
+class CurrencyUnitConverterApp extends StatelessWidget {
   const CurrencyUnitConverterApp({super.key});
 
   @override
-  State<CurrencyUnitConverterApp> createState() =>
-      _CurrencyUnitConverterAppState();
-}
-
-class _CurrencyUnitConverterAppState extends State<CurrencyUnitConverterApp> {
-  late final ConverterState converterState;
-
-  @override
-  void initState() {
-    super.initState();
-    converterState = ConverterState();
-  }
-
-  @override
-  void dispose() {
-    converterState.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Currency & Unit Converter',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        useMaterial3: true,
+    return ChangeNotifierProvider(
+      create: (_) => ConverterState(),
+      child: MaterialApp(
+        title: 'Currency & Unit Converter',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+          useMaterial3: true,
+        ),
+        home: const HomeScreen(),
       ),
-      home: HomeScreen(state: converterState),
     );
   }
 }
